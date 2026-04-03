@@ -1,0 +1,1 @@
+{ "name":"FUNC:max", "children":[{ "name":"DECL:a", "next":{ "name":"IFELSE:", "children":[{ "name":"CMP:>", "children":[{ "name":"VAR:a"},{ "name":"VAR:b"}]},{ "name":"BRANCH:", "children":[{ "name":"RETURN:", "children":[{ "name":"VAR:a"}]},{ "name":"RETURN:", "children":[{ "name":"VAR:b"}]}]}]}}]}

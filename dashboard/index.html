@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code Similarity Checker</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__title">Similarity Dashboard</div>
+        <div class="brand__subtitle">AST + Heatmap</div>
+      </div>
+      <div class="topbar__actions">
+        <button id="themeToggle" class="btn">Toggle Theme</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel--left">
+        <div class="panel__title">Result</div>
+        <div id="resultBox" class="result">
+          <div class="muted">Loading...</div>
+        </div>
+
+        <div class="panel__title">AST Visualization</div>
+        <div class="split">
+          <div class="astBox">
+            <div class="astBox__head">AST #1</div>
+            <div id="ast1" class="astScroll"></div>
+          </div>
+          <div class="astBox">
+            <div class="astBox__head">AST #2</div>
+            <div id="ast2" class="astScroll"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--right">
+        <div class="panel__title">Input Code (paste + save)</div>
+        <div class="codeGrid">
+          <div class="codePane">
+            <div class="codePane__head">
+              Code A
+            </div>
+            <textarea id="inputA" class="codeEditor" spellcheck="false"></textarea>
+            <div class="rowActions">
+              <button id="saveA" class="btn btn--small">Save to code1.c</button>
+            </div>
+          </div>
+          <div class="codePane">
+            <div class="codePane__head">
+              Code B
+            </div>
+            <textarea id="inputB" class="codeEditor" spellcheck="false"></textarea>
+            <div class="rowActions">
+              <button id="saveB" class="btn btn--small">Save to code2.c</button>
+            </div>
+          </div>
+        </div>
+        <div class="rowActions rowActions--tight">
+          <button id="runBtn" class="btn btn--small">Run comparison</button>
+          <button id="loadInputs" class="btn btn--small">Load existing uploads</button>
+          <button id="refreshBtn" class="btn btn--small">Refresh results</button>
+        </div>
+
+        <div class="panel__title">Side-by-side Code (Heatmap)</div>
+        <div class="codeGrid">
+          <div class="codePane">
+            <div class="codePane__head">
+              Code A
+            </div>
+            <div id="codeA" class="codeScroll"></div>
+          </div>
+          <div class="codePane">
+            <div class="codePane__head">
+              Code B
+            </div>
+            <div id="codeB" class="codeScroll"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
+
